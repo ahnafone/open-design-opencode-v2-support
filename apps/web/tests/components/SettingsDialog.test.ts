@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   agentRefreshOptionsForConfig,
   amrWalletValueLabel,
+  buildOpenCodeMcpJson,
   canFetchProviderModels,
   canRunProviderConnectionTest,
   deriveAboutUpdateControl,
@@ -1717,5 +1718,38 @@ describe('resolveSettingsAutosavePayload', () => {
     };
 
     expect(resolveSettingsAutosavePayload(local, activeDaemon)).toBe(local);
+  });
+});
+
+describe('buildOpenCodeMcpJson', () => {
+  const info = {
+    command: '/usr/bin/node',
+    args: ['/opt/od/cli.js', 'mcp'],
+    env: { OD_DATA_DIR: '/data' },
+    daemonUrl: 'http://127.0.0.1:7456',
+    platform: 'linux',
+    cliExists: true,
+    nodeExists: true,
+    buildHint: null,
+  };
+
+  it('emits OpenCode schema: mcp key, merged command array, environment, disabled by default', () => {
+    expect(JSON.parse(buildOpenCodeMcpJson(info))).toEqual({
+      $schema: 'https://opencode.ai/config.json',
+      mcp: {
+        'open-design': {
+          type: 'local',
+          command: ['/usr/bin/node', '/opt/od/cli.js', 'mcp'],
+          enabled: false,
+          environment: { OD_DATA_DIR: '/data' },
+        },
+      },
+    });
+  });
+
+  it('omits environment when the daemon reports no env', () => {
+    const parsed = JSON.parse(buildOpenCodeMcpJson({ ...info, env: {} }));
+    expect(parsed.mcp['open-design']).not.toHaveProperty('environment');
+    expect(parsed.mcp['open-design'].enabled).toBe(false);
   });
 });

@@ -875,6 +875,7 @@ export const pl: Dict = {
   'settings.mcpInstructionAntigravity': 'W Antigravity: panel Agent, menu „...” → MCP Servers → Manage MCP Servers → View raw config. Scal ten JSON.',
   'settings.mcpInstructionZed': 'Otwórz Zed Settings ({shortcut}) i scal to z obiektem najwyższego poziomu. Zed używa „context_servers”, a nie „mcpServers”.',
   'settings.mcpInstructionWindsurf': 'Otwórz {path} (lub użyj ikony MCP w Cascade → Configure) i scal:',
+  'settings.mcpInstructionOpenCode': "Scal ten JSON z {path} (lub z plikiem opencode.json na poziomie projektu). Jest dodawany jako wyłączony, więc nie uruchomi się z OpenCode, dopóki go nie włączysz.",
   'settings.mcpCopyAria': 'Skopiuj fragment konfiguracji MCP',
   'settings.mcpResolvingFailed': '# rozpoznawanie ścieżek nie powiodło się, zobacz błąd powyżej',
   'settings.mcpLoadingPaths': '# wczytywanie ścieżek instalacji z lokalnego daemona…',

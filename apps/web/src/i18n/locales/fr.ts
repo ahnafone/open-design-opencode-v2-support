@@ -875,6 +875,7 @@ export const fr: Dict = {
   'settings.mcpInstructionAntigravity': 'Dans Antigravity : panneau Agent, menu "..." → MCP Servers → Manage MCP Servers → View raw config. Fusionnez ce JSON.',
   'settings.mcpInstructionZed': 'Ouvrez les réglages Zed ({shortcut}) et fusionnez ceci dans l’objet racine. Zed utilise "context_servers", pas "mcpServers".',
   'settings.mcpInstructionWindsurf': 'Ouvrez {path} (ou utilisez l’icône MCPs dans Cascade → Configure), puis fusionnez :',
+  'settings.mcpInstructionOpenCode': "Fusionnez ce JSON dans {path} (ou dans un opencode.json au niveau du projet). Il est ajouté désactivé et ne démarrera donc pas avec OpenCode tant que vous ne l’activez pas.",
   'settings.mcpCopyAria': 'Copier l’extrait de configuration MCP',
   'settings.mcpResolvingFailed': '# échec de résolution des chemins, voir l’erreur ci-dessus',
   'settings.mcpLoadingPaths': '# chargement des chemins d’installation depuis le daemon local…',

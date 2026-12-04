@@ -875,6 +875,7 @@ export const ptBR: Dict = {
   'settings.mcpInstructionAntigravity': 'No Antigravity: menu "..." do painel do Agent → MCP Servers → Manage MCP Servers → View raw config. Mescle este JSON.',
   'settings.mcpInstructionZed': 'Abra as Zed Settings ({shortcut}) e mescle isto no objeto de nível superior. O Zed usa "context_servers", não "mcpServers".',
   'settings.mcpInstructionWindsurf': 'Abra {path} (ou use o ícone de MCPs no Cascade → Configure) e mescle:',
+  'settings.mcpInstructionOpenCode': "Mescle este JSON em {path} (ou em um opencode.json no nível do projeto). Ele é adicionado desativado, então não iniciará com o OpenCode até você ativá-lo.",
   'settings.mcpCopyAria': 'Copiar trecho de configuração do MCP',
   'settings.mcpResolvingFailed': '# a resolução de caminhos falhou, veja o erro acima',
   'settings.mcpLoadingPaths': '# carregando caminhos de instalação do daemon local…',

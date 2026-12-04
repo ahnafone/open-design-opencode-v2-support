@@ -8268,7 +8268,8 @@ type McpClientId =
   | 'vscode'
   | 'zed'
   | 'windsurf'
-  | 'antigravity';
+  | 'antigravity'
+  | 'opencode';
 
 interface McpInstallInfo {
   command: string;
@@ -8367,6 +8368,28 @@ function buildSharedMcpJson(info: McpInstallInfo): string {
     "open-design": ${innerJson}
   }
 }`;
+}
+
+// OpenCode nests servers under `mcp`, folds command+args into one array,
+// and names the env map `environment`. The entry ships `enabled: false`
+// so OpenDesign MCP does not start with OpenCode until the user opts in.
+export function buildOpenCodeMcpJson(info: McpInstallInfo): string {
+  const env = info.env && Object.keys(info.env).length > 0 ? info.env : undefined;
+  return JSON.stringify(
+    {
+      $schema: 'https://opencode.ai/config.json',
+      mcp: {
+        'open-design': {
+          type: 'local',
+          command: [info.command, ...info.args],
+          enabled: false,
+          ...(env ? { environment: env } : {}),
+        },
+      },
+    },
+    null,
+    2,
+  );
 }
 
 // One-click install toggle for Codex: queries the daemon for whether
@@ -8578,6 +8601,21 @@ function IntegrationsSection() {
           path: homeConfigPath(info.platform, '~/.codeium/windsurf/mcp_config.json', '%USERPROFILE%\\.codeium\\windsurf\\mcp_config.json'),
         }),
       buildSnippet: buildSharedMcpJson,
+      buildSnippetLang: () => 'json',
+    },
+    {
+      id: 'opencode',
+      label: 'OpenCode',
+      buildMethod: () => t('settings.mcpMethodJson'),
+      buildInstruction: (info) =>
+        t('settings.mcpInstructionOpenCode', {
+          path: homeConfigPath(
+            info.platform,
+            '~/.config/opencode/opencode.json',
+            '%USERPROFILE%\\.config\\opencode\\opencode.json',
+          ),
+        }),
+      buildSnippet: buildOpenCodeMcpJson,
       buildSnippetLang: () => 'json',
     },
   ];

@@ -1104,6 +1104,7 @@ export interface Dict {
   'settings.mcpInstructionAntigravity': string;
   'settings.mcpInstructionZed': string;
   'settings.mcpInstructionWindsurf': string;
+  'settings.mcpInstructionOpenCode': string;
   'settings.mcpCopyAria': string;
   'settings.mcpResolvingFailed': string;
   'settings.mcpLoadingPaths': string;

@@ -875,6 +875,7 @@ export const ar: Dict = {
   'settings.mcpInstructionAntigravity': 'في Antigravity: قائمة "..." في لوحة الوكيل ← MCP Servers ← Manage MCP Servers ← View raw config. ادمج هذا الـ JSON.',
   'settings.mcpInstructionZed': 'افتح إعدادات Zed ({shortcut}) وادمج هذا في الكائن ذي المستوى الأعلى. يستخدم Zed "context_servers" وليس "mcpServers".',
   'settings.mcpInstructionWindsurf': 'افتح {path} (أو استخدم أيقونة MCPs في Cascade ← Configure) وادمج:',
+  'settings.mcpInstructionOpenCode': "ادمج هذا JSON في {path} (أو في ملف opencode.json على مستوى المشروع). تتم إضافته معطّلًا، لذا لن يبدأ مع OpenCode حتى تفعّله.",
   'settings.mcpCopyAria': 'نسخ مقتطف إعداد MCP',
   'settings.mcpResolvingFailed': '# فشل تحديد المسارات، راجع الخطأ أعلاه',
   'settings.mcpLoadingPaths': '# جارٍ تحميل مسارات التثبيت من الخدمة المحلية…',

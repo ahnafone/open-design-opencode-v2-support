@@ -875,6 +875,7 @@ export const ru: Dict = {
   'settings.mcpInstructionAntigravity': 'В Antigravity: меню «...» панели Agent → MCP Servers → Manage MCP Servers → View raw config. Объедините этот JSON.',
   'settings.mcpInstructionZed': 'Откройте настройки Zed ({shortcut}) и объедините это с объектом верхнего уровня. Zed использует «context_servers», а не «mcpServers».',
   'settings.mcpInstructionWindsurf': 'Откройте {path} (или используйте значок MCP в Cascade → Configure) и объедините:',
+  'settings.mcpInstructionOpenCode': "Объедините этот JSON с {path} (или с opencode.json уровня проекта). Сервер добавляется отключённым и не запустится вместе с OpenCode, пока вы его не включите.",
   'settings.mcpCopyAria': 'Скопировать фрагмент конфигурации MCP',
   'settings.mcpResolvingFailed': '# не удалось определить пути, см. ошибку выше',
   'settings.mcpLoadingPaths': '# загрузка путей установки из локального демона…',

@@ -875,6 +875,7 @@ export const hu: Dict = {
   'settings.mcpInstructionAntigravity': 'Az Antigravityben: Agent panel "..." menü → MCP Servers → Manage MCP Servers → View raw config. Egyesítsd ezt a JSON-t.',
   'settings.mcpInstructionZed': 'Nyisd meg a Zed beállításait ({shortcut}), és egyesítsd ezt a legfelső szintű objektummal. A Zed a „context_servers” kulcsot használja, nem a „mcpServers” kulcsot.',
   'settings.mcpInstructionWindsurf': 'Nyisd meg ezt: {path} (vagy használd az MCPs ikont a Cascade-ben → Configure), majd egyesítsd:',
+  'settings.mcpInstructionOpenCode': "Egyesítsd ezt a JSON-t ebbe: {path} (vagy egy projektszintű opencode.json fájlba). Letiltva kerül hozzáadásra, ezért nem indul el az OpenCode-dal, amíg be nem kapcsolod.",
   'settings.mcpCopyAria': 'MCP konfigurációs részlet másolása',
   'settings.mcpResolvingFailed': '# az útvonalak feloldása sikertelen, lásd a fenti hibát',
   'settings.mcpLoadingPaths': '# telepítési útvonalak betöltése a helyi daemonból…',

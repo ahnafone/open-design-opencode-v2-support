@@ -875,6 +875,7 @@ export const de: Dict = {
   'settings.mcpInstructionAntigravity': 'In Antigravity: Agent-Panel-Menü "..." → MCP Servers → Manage MCP Servers → View raw config. Führe dieses JSON zusammen.',
   'settings.mcpInstructionZed': 'Öffne die Zed-Einstellungen ({shortcut}) und füge dies in das Objekt der obersten Ebene ein. Zed verwendet "context_servers", nicht "mcpServers".',
   'settings.mcpInstructionWindsurf': 'Öffne {path} (oder verwende das MCPs-Symbol in Cascade → Configure) und führe zusammen:',
+  'settings.mcpInstructionOpenCode': "Führe dieses JSON in {path} (oder eine projektbezogene opencode.json) ein. Es wird deaktiviert hinzugefügt und startet daher nicht mit OpenCode, bis du es aktivierst.",
   'settings.mcpCopyAria': 'MCP-Konfigurations-Snippet kopieren',
   'settings.mcpResolvingFailed': '# Auflösen der Pfade fehlgeschlagen, siehe den Fehler oben',
   'settings.mcpLoadingPaths': '# Installationspfade werden vom lokalen Daemon geladen…',

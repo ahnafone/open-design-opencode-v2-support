@@ -95,7 +95,7 @@ describe('JSON-config agents', () => {
     expect(plan.entry).toEqual({
       type: 'local',
       command: [SPEC.command, ...SPEC.args],
-      enabled: true,
+      enabled: false,
       environment: SPEC.env,
     });
   });
@@ -246,6 +246,42 @@ describe('applyJsonInstall', () => {
     const once = applyJsonInstall(null, plan);
     const twice = applyJsonInstall(once, plan);
     expect(twice).toBe(once);
+  });
+
+  it('opencode installs disabled but keeps a user-set `enabled` on reinstall', () => {
+    const ocPlan = planAgentInstall('opencode', SPEC, ctx()) as JsonInstallPlan;
+    const fresh = JSON.parse(applyJsonInstall(null, ocPlan));
+    expect(fresh.mcp['open-design'].enabled).toBe(false);
+
+    const userEnabled = JSON.stringify({
+      mcp: { 'open-design': { type: 'local', command: ['old'], enabled: true } },
+    });
+    const re = JSON.parse(applyJsonInstall(userEnabled, ocPlan));
+    expect(re.mcp['open-design'].enabled).toBe(true);
+    expect(re.mcp['open-design'].command).toEqual([SPEC.command, ...SPEC.args]);
+  });
+
+  it('opencode reinstall falls back to disabled for a missing or non-boolean prior `enabled`', () => {
+    const ocPlan = planAgentInstall('opencode', SPEC, ctx()) as JsonInstallPlan;
+    for (const prior of [
+      { type: 'local', enabled: 'true' },
+      { type: 'local' },
+      null,
+      'oops',
+      [],
+    ]) {
+      const out = JSON.parse(
+        applyJsonInstall(JSON.stringify({ mcp: { 'open-design': prior } }), ocPlan),
+      );
+      expect(out.mcp['open-design'].enabled).toBe(false);
+    }
+    const kept = JSON.parse(
+      applyJsonInstall(
+        JSON.stringify({ mcp: { 'open-design': { enabled: false } } }),
+        ocPlan,
+      ),
+    );
+    expect(kept.mcp['open-design'].enabled).toBe(false);
   });
 
   it('throws on an unparseable existing config rather than clobbering it', () => {

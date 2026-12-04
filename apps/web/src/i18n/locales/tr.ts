@@ -875,6 +875,7 @@ export const tr: Dict = {
   'settings.mcpInstructionAntigravity': 'Antigravity\'de: Agent paneli "..." menüsü → MCP Servers → Manage MCP Servers → View raw config. Bu JSON\'u birleştirin.',
   'settings.mcpInstructionZed': 'Zed Ayarlarını ({shortcut}) açın ve bunu en üst düzey nesneyle birleştirin. Zed, "mcpServers" değil "context_servers" kullanır.',
   'settings.mcpInstructionWindsurf': '{path} dosyasını açın (veya Cascade → Configure içindeki MCPs simgesini kullanın) ve birleştirin:',
+  'settings.mcpInstructionOpenCode': "Bu JSON’u {path} dosyasıyla (veya proje düzeyindeki opencode.json ile) birleştirin. Devre dışı eklenir; siz etkinleştirene kadar OpenCode ile başlamaz.",
   'settings.mcpCopyAria': 'MCP yapılandırma parçacığını kopyala',
   'settings.mcpResolvingFailed': '# yollar çözümlenemedi, yukarıdaki hataya bakın',
   'settings.mcpLoadingPaths': '# yerel daemon\'dan kurulum yolları yükleniyor…',

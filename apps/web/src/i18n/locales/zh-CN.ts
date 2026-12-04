@@ -872,6 +872,8 @@ export const zhCN: Dict = {
     '打开 Zed Settings（{shortcut}），然后将此配置合并到顶层对象中。Zed 使用 "context_servers"，而非 "mcpServers"。',
   "settings.mcpInstructionWindsurf":
     "打开 {path}（或在 Cascade 中使用 MCPs 图标 → Configure）并合并：",
+  "settings.mcpInstructionOpenCode":
+    "将此 JSON 合并到 {path}（或项目级 opencode.json）。它默认处于禁用状态，启用之前不会随 OpenCode 启动。",
   "settings.mcpCopyAria": "复制设置命令",
   "settings.mcpResolvingFailed": "# 解析路径失败，请查看上方错误",
   "settings.mcpLoadingPaths": "# 正在从本地守护进程加载安装路径…",

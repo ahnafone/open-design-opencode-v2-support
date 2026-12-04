@@ -875,6 +875,7 @@ export const id: Dict = {
   'settings.mcpInstructionAntigravity': 'Di Antigravity: panel Agent menu "..." → MCP Servers → Manage MCP Servers → View raw config. Gabungkan JSON ini.',
   'settings.mcpInstructionZed': 'Buka Zed Settings ({shortcut}) dan gabungkan ini ke dalam objek tingkat atas. Zed menggunakan "context_servers", bukan "mcpServers".',
   'settings.mcpInstructionWindsurf': 'Buka {path} (atau gunakan ikon MCPs di Cascade → Configure) lalu gabungkan:',
+  'settings.mcpInstructionOpenCode': "Gabungkan JSON ini ke {path} (atau opencode.json tingkat proyek). Server ditambahkan dalam keadaan nonaktif, jadi tidak akan berjalan bersama OpenCode sampai Anda mengaktifkannya.",
   'settings.mcpCopyAria': 'Salin cuplikan konfigurasi MCP',
   'settings.mcpResolvingFailed': '# penentuan jalur gagal, lihat error di atas',
   'settings.mcpLoadingPaths': '# memuat jalur instalasi dari daemon lokal…',

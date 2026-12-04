@@ -96,6 +96,10 @@ export interface JsonInstallPlan {
   serverKey: string;
   /** Value stored under keyPath → serverKey. */
   entry: unknown;
+  /** When true, a reinstall keeps an existing boolean `enabled` instead of
+   *  resetting it to the plan's default (so a user who switched the server
+   *  on is not silently switched off again). */
+  preserveEnabled?: boolean;
 }
 
 /** Unverified format — print a snippet, never write. */
@@ -247,10 +251,14 @@ export function planAgentInstall(
       };
     case 'opencode':
       // OpenCode nests under `mcp`, folds command+args into one array,
-      // and gates the server with `enabled`.
+      // and gates the server with `enabled`. Installed disabled so it
+      // does not start with OpenCode; the user turns it on when needed.
+      // Unlike other agents this is deliberate - do not flip back to true.
+      // Reinstall preserves a user-set `enabled`.
       return {
         kind: 'json',
         slug,
+        preserveEnabled: true,
         configPath: path.join(home, '.config', 'opencode', 'opencode.json'),
         keyPath: ['mcp'],
         serverKey: serverName,
@@ -258,7 +266,7 @@ export function planAgentInstall(
           const e: Record<string, unknown> = {
             type: 'local',
             command: [spec.command, ...spec.args],
-            enabled: true,
+            enabled: false,
           };
           if (Object.keys(spec.env).length > 0) e.environment = spec.env;
           return e;
@@ -421,7 +429,16 @@ export function applyJsonInstall(existingText: string | null, plan: JsonInstallP
     }
     cursor = cursor[key] as Record<string, unknown>;
   }
-  cursor[plan.serverKey] = plan.entry;
+  let entry = plan.entry;
+  if (plan.preserveEnabled && entry && typeof entry === 'object') {
+    const prev = cursor[plan.serverKey];
+    const prevEnabled =
+      prev && typeof prev === 'object' ? (prev as Record<string, unknown>).enabled : undefined;
+    if (typeof prevEnabled === 'boolean') {
+      entry = { ...(entry as Record<string, unknown>), enabled: prevEnabled };
+    }
+  }
+  cursor[plan.serverKey] = entry;
   return `${JSON.stringify(root, null, 2)}\n`;
 }
 

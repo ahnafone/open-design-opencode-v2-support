@@ -875,6 +875,7 @@ export const ko: Dict = {
   'settings.mcpInstructionAntigravity': 'Antigravity에서: Agent 패널 "..." 메뉴 → MCP Servers → Manage MCP Servers → View raw config. 이 JSON을 병합하세요.',
   'settings.mcpInstructionZed': 'Zed 설정({shortcut})을 열고 이것을 최상위 객체에 병합하세요. Zed는 "mcpServers"가 아닌 "context_servers"를 사용합니다.',
   'settings.mcpInstructionWindsurf': '{path}을(를) 열거나(또는 Cascade의 MCPs 아이콘 → Configure 사용) 다음을 병합하세요:',
+  'settings.mcpInstructionOpenCode': "이 JSON을 {path}(또는 프로젝트 수준 opencode.json)에 병합하세요. 비활성화된 상태로 추가되므로 사용 설정하기 전까지 OpenCode와 함께 시작되지 않습니다.",
   'settings.mcpCopyAria': 'MCP 설정 스니펫 복사',
   'settings.mcpResolvingFailed': '# 경로 확인에 실패했습니다. 위의 오류를 참고하세요',
   'settings.mcpLoadingPaths': '# 로컬 데몬에서 설치 경로를 불러오는 중…',

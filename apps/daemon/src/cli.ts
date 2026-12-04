@@ -31,6 +31,7 @@ import {
   planAgentInstall,
   applyJsonInstall,
   removeJsonInstall,
+  type JsonInstallPlan,
 } from './mcp-agent-install.js';
 import { resolveMcpWorkspaceContext } from './mcp-workspace-context.js';
 import { parseStockSearchRequest, type StockSearchResponse } from '@open-design/contracts';
@@ -3160,8 +3161,31 @@ async function runMcpInstall(args) {
     agent: slug,
     kind: 'json',
     configPath: plan.configPath,
-    message: `installed ${serverName} into ${plan.configPath}`,
+    message:
+      `installed ${serverName} into ${plan.configPath}` +
+      (writtenEntryIsDisabled(next, plan)
+        ? ` (currently disabled; set ${[...plan.keyPath, plan.serverKey].join('.')}.enabled to true to turn it on)`
+        : ''),
   });
+}
+
+// True when the config we just wrote carries `enabled: false` for the server,
+// so the success message only advertises "turn it on" when that is accurate.
+function writtenEntryIsDisabled(written: string, plan: JsonInstallPlan): boolean {
+  try {
+    let cursor: unknown = JSON.parse(written);
+    for (const key of [...plan.keyPath, plan.serverKey]) {
+      if (!cursor || typeof cursor !== 'object') return false;
+      cursor = (cursor as Record<string, unknown>)[key];
+    }
+    return (
+      !!cursor &&
+      typeof cursor === 'object' &&
+      (cursor as Record<string, unknown>).enabled === false
+    );
+  } catch {
+    return false;
+  }
 }
 
 function printMcpInstallHelp() {
